@@ -225,7 +225,7 @@ return (
 const styles: { [key: string]: React.CSSProperties } = {
   container: {
     padding: "2rem",
-    backgroundColor: "#f0fdfa",
+    backgroundColor: "#ffffff",
     minHeight: "100vh",
   },
   heading: {
