@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-eczematravelapp-dev-b3af3-authRole",
+      "UnauthRoleArn": "arn:aws:iam::695880279685:role/amplify-eczematravelapp-dev-b3af3-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::695880279685:role/amplify-eczematravelapp-dev-b3af3-authRole",
+      "Region": "eu-north-1",
+      "DeploymentBucketName": "amplify-eczematravelapp-dev-b3af3-deployment",
+      "UnauthRoleName": "amplify-eczematravelapp-dev-b3af3-unauthRole",
+      "StackName": "amplify-eczematravelapp-dev-b3af3",
+      "StackId": "arn:aws:cloudformation:eu-north-1:695880279685:stack/amplify-eczematravelapp-dev-b3af3/ee305ff0-a30f-11f0-9096-0efeaa55f845",
+      "AmplifyAppId": "d16t5dqkrm1c1s"
+    },
+    "categories": {
+      "auth": {
+        "eczematravelapp0253c857": {}
+      }
+    }
+  }
+}
