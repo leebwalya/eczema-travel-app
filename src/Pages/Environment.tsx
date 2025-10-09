@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { searchLiveEnvironmentData } from "../Services/LiveEnvironmentService";
 
 export default function Environment() {
