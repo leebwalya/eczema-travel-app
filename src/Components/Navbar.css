@@ -64,6 +64,17 @@
   transform: translateY(-1px);
 }
 
+/* ----------------- NEW MOBILE STYLES ----------------- */
+.navbar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #0a7b83;
+  cursor: pointer;
+}
+
+/* For smaller screens */
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
@@ -71,14 +82,29 @@
     padding: 16px 20px;
   }
 
+  /* Hide links initially */
   .navbar-links {
+    display: none;
     flex-direction: column;
-    gap: 10px;
     width: 100%;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Show links when menu is open */
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .navbar-toggle {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 18px;
   }
 
   .navbar-right {
-    align-self: flex-end;
+    align-self: flex-start;
     margin-top: 10px;
   }
 }
