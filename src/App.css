@@ -1,3 +1,4 @@
+/* ---------- GLOBAL ---------- */
 body {
   margin: 0;
   font-family: "Inter", sans-serif;
@@ -5,161 +6,156 @@ body {
   color: #003333;
 }
 
-/* Navbar */
+/* ---------- NAVBAR ---------- */
 .navbar {
-  background-color: #008080;
+  background-color: #e0f7fa;
   padding: 16px 40px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  color: white;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+  color: #004d40;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  position: relative;
+  z-index: 100;
 }
 
-.navbar h1 {
-  margin: 0;
-  font-size: 1.3rem;
-  letter-spacing: 0.5px;
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo-img {
+  width: 59px;
+  height: 59px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+/* Center links */
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 30px;
 }
 
 .nav-links a {
-  color: white;
-  margin-left: 20px;
+  color: #004d40;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   transition: opacity 0.2s ease;
 }
 
 .nav-links a:hover {
-  opacity: 0.8;
+  opacity: 0.7;
 }
 
-/* Page container */
-.page-container {
-  max-width: 900px;
-  margin: 40px auto;
-  background: white;
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-
-/* Headings */
-h2 {
-  color: #008080;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-/* Buttons */
-button {
-  background-color: #008080;
+/* Desktop sign-out button */
+.sign-out-btn {
+  background-color: #00796b;
   color: white;
   border: none;
   border-radius: 8px;
   padding: 10px 18px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background-color 0.2s ease;
 }
 
-button:hover {
-  background-color: #009999;
+.sign-out-btn:hover {
+  background-color: #00695c;
 }
 
-/* Inputs */
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 10px 14px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: 1px solid #b2dfdb;
-  font-size: 15px;
-  outline: none;
+/* Hide on mobile */
+.desktop-only {
+  display: block;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: #008080;
-  box-shadow: 0 0 0 2px rgba(0, 128, 128, 0.2);
+/* Hamburger (hidden on desktop) */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: #004d40;
+  cursor: pointer;
 }
 
-/* Table */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
+/* ---------- MOBILE ---------- */
+@media (max-width: 900px) {
+  .hamburger {
+    display: block;
+    position: absolute;
+    right: 25px;
+    top: 18px;
+  }
+
+  /* Hide desktop button on mobile */
+  .desktop-only {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    background-color: #e0f7fa;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    gap: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    transform: none;
+  }
+
+  .nav-links.open {
+    display: flex;
+    animation: fadeDown 0.25s ease-in-out;
+  }
+
+  /* Mobile sign-out as text link */
+  .mobile-signout {
+    color: #004d40;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-signout:hover {
+    opacity: 0.7;
+  }
 }
 
-th,
-td {
-  padding: 12px 15px;
-  border-bottom: 1px solid #e0f2f1;
-  text-align: left;
+/* ---------- DESKTOP RULE TO HIDE MOBILE SIGN-OUT ---------- */
+@media (min-width: 901px) {
+  .mobile-signout {
+    display: none !important;
+  }
 }
 
-th {
-  background-color: #e0f2f1;
-  color: #003333;
-  font-weight: 600;
+/* Smooth dropdown animation */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-tr:hover {
-  background-color: #f0f9f8;
+/* Move search bar lower on mobile */
+@media (max-width: 900px) {
+  .search-section {
+    margin-top:   30px !important;
+  }
 }
-
-/* Alerts */
-.error {
-  color: #e53935;
-  margin-top: 8px;
+/* Add extra space under the input ONLY on mobile */
+@media (max-width: 900px) {
+  .search-button {
+    margin-top: 20px !important; /* adjust to taste: 16–32px */
+  }
 }
-
-.success {
-  color: #008080;
-}
-.environment-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 80vh;
-}
-
-.environment-card {
-  max-width: 600px;
-  width: 90%;
-  background-color: #f9fafb;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  padding: 20px;
-}
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.navbar-logo-img {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.navbar-logo-text {
-  color: #0a7b83;
-  font-weight: 700;
-  font-size: 22px;
-  letter-spacing: 0.5px;
-}
-.navbar-logo-img {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-

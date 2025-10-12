@@ -51,7 +51,7 @@ export default function Environment() {
         🌍 Live Environmental Data
       </h2>
 
-      <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+      <div className="search-section" style={{ textAlign: "center", marginBottom: "2rem" }}>
         <input
           type="text"
           placeholder="Enter city (e.g. London, Paris)"
@@ -66,6 +66,7 @@ export default function Environment() {
           }}
         />
         <button
+        className="search-button"
           onClick={handleSearch}
           style={{
             padding: "10px 20px",
@@ -83,21 +84,23 @@ export default function Environment() {
       {loading && <p style={{ textAlign: "center" }}>Fetching live data...</p>}
       {error && <p style={{ textAlign: "center", color: "red" }}>{error}</p>}
 
-      {data && (
-        <div
-          style={{
-            marginTop: "40px",
-            display: "inline-block",
-            textAlign: "left",
-            background: "white",
-            borderRadius: "12px",
-            padding: "25px 35px",
-            boxShadow: "0 3px 12px rgba(0,0,0,0.1)",
-            minWidth: "1000px",
-            lineHeight: "1.7",
-            fontFamily: "Arial, sans-serif",
-          }}
-        >
+     {data && (
+  <div
+    style={{
+      marginTop: "40px",
+      textAlign: "left",
+      background: "white",
+      borderRadius: "12px",
+      padding: "25px 20px",
+      boxShadow: "0 3px 12px rgba(0,0,0,0.1)",
+      width: "100%",
+      maxWidth: "800px",
+      marginInline: "auto",
+      lineHeight: "1.7",
+      fontFamily: "Arial, sans-serif",
+      boxSizing: "border-box",
+    }}
+  >
           <h3 style={{ color: "#004d40", marginBottom: "12px" }}>{data.city}</h3>
 
           <h4 style={{ color: "#00796b", marginBottom: "15px" }}>🌿 Environmental Factors</h4>
