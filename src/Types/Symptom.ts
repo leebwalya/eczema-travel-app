@@ -1,3 +1,4 @@
+// This interface defines the structure of a symptom entry
 export interface Symptom {
   id?: string;
   SymptomDate: string;

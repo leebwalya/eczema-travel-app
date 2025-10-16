@@ -1,9 +1,12 @@
-
+// Import the Link component to navigate between pages without reloading
 import { Link } from "react-router-dom";
 
+// main Home component
 export default function Home() {
+  // Get the username from local storage, or use "Explorer" if not found
   const username = localStorage.getItem("username") || "Explorer";
 
+    // Return the JSX that renders the homepage
   return (
     <div
       style={{
@@ -14,7 +17,7 @@ export default function Home() {
         fontFamily: "Inter, sans-serif",
       }}
     >
-      {/* Header */}
+       {/* Greeting Header */}
       <h1
         style={{
           color: "#00796b",
@@ -49,7 +52,7 @@ export default function Home() {
           width: "100%",
         }}
       >
-        {/* Card 1 */}
+        {/* Card 1 Environment Checker */}
         <div
           style={{
             background: "#e0f7fa",
@@ -81,7 +84,7 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Card 2 */}
+        {/* Card 2: Symptom Logger */}
         <div
           style={{
             background: "#f1f8e9",
@@ -113,7 +116,7 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Card 3 */}
+        {/* Card 3: Tips Section (Coming Soon) */}
         <div
           style={{
             background: "#fff8e1",

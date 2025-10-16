@@ -1,4 +1,4 @@
-// src/Services/EnvironmentService.ts
+// Define the shape of environment data using a TypeScript interface
 export interface EnvironmentData {
   LocationName: string;
   AirQualityIndex: string;
@@ -9,6 +9,7 @@ export interface EnvironmentData {
 const API_URL =
   "https://z3qenljbjc.execute-api.eu-north-1.amazonaws.com/default/EnvironmentDataFunction";
 
+  // Function to fetch environment data from the API
 export async function getEnvironmentData(): Promise<EnvironmentData[]> {
   const response = await fetch(API_URL);
   if (!response.ok) {

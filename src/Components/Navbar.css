@@ -1,107 +1,114 @@
-/* Base styles */
+/* Base styles for the navigation bar */
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #e6f8f8;
-  padding: 15px 20px;
-  position: relative;
+  display: flex; /* flexbox to arrange items horizontally */
+  justify-content: space-between; 
+  align-items: center; 
+  background: #e6f8f8; 
+  padding: 15px 20px; 
+  position: relative; 
 }
 
+/* Left side of the navbar (logo) */
 .navbar-left {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: center; 
+  gap: 10px; 
 }
 
+/* Brand section that includes logo and text */
 .navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: flex; 
+  align-items: center; 
+  gap: 8px; /
 }
 
+/* Logo image size */
 .navbar-logo-img {
-  width: 40px;
-  height: 40px;
+  width: 40px; 
+  height: 40px; 
 }
 
+/* Text next to the logo */
 .navbar-logo-text {
-  font-size: 22px;
-  color: #004d40;
-  font-weight: 600;
+  font-size: 22px; 
+  color: #004d40; 
+  font-weight: 600; 
 }
 
+/* Navigation links container */
 .navbar-links {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  margin: 0;
-  padding: 0;
+  list-style: none; 
+  display: flex; 
+  gap: 20px; 
+  align-items: center; 
+  margin: 0; 
+  padding: 0; 
 }
 
+/* Style for each link */
 .navbar-links a {
-  text-decoration: none;
-  color: #004d40;
-  font-weight: 500;
+  text-decoration: none; 
+  color: #004d40; 
+  font-weight: 500; 
 }
 
+/* Sign out button styling */
 .sign-out-btn {
-  background: #00796b;
-  color: #fff;
-  padding: 8px 16px;
-  border: 0;
-  border-radius: 5px;
-  cursor: pointer;
+  background: #00796b; 
+  color: #fff; 
+  padding: 8px 16px; 
+  border: 0; 
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Show pointer on hover */
 }
 
-/* Hamburger icon hidden by default */
+/* Hamburger menu icon  */
 .hamburger {
-  display: none;
-  font-size: 28px;
-  background: none;
-  border: none;
-  color: #004d40;
-  cursor: pointer;
-  z-index: 9999;
+  display: none; /* Hide it on large screens */
+  font-size: 28px; 
+  background: none; 
+  border: none; 
+  color: #004d40; 
+  cursor: pointer; 
+  z-index: 9999; /* Make sure it stays on top */
 }
 
-/* ✅ Force mobile trigger fix for Safari + iPhone */
+/* Styles for smaller screens (mobile/tablet) */
 @media screen and (max-width: 900px), (max-device-width: 900px) {
   .hamburger {
-    display: block;
+    display: block; /* Show hamburger icon */
   }
 
   .navbar-links {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    background: #e6f8f8;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    width: 100%;
-    gap: 15px;
-    padding: 15px 0;
-    border-top: 1px solid #bde2e2;
+    display: none; /* Hide links by default */
+    flex-direction: column; /* Stack links vertically */
+    align-items: center; 
+    background: #e6f8f8; 
+    position: absolute; 
+    top: 70px; 
+    left: 0; 
+    width: 100%; 
+    gap: 15px; 
+    padding: 15px 0; 
+    border-top: 1px solid #bde2e2; 
   }
 
   .navbar-links.open {
-    display: flex;
+    display: flex; 
   }
 
   .navbar-links li {
-    width: 100%;
-    text-align: center;
+    width: 100%; 
+    text-align: center; 
   }
 
   .navbar-links a {
     width: 100%;
-    padding: 10px 0;
-    display: block;
+    padding: 10px 0; 
+    display: block; 
   }
 
   .sign-out-btn {
-    align-self: center;
+    align-self: center; 
   }
 }

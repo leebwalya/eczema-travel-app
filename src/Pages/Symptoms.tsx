@@ -1,9 +1,12 @@
+// Import React hooks and types
 import React, { useEffect, useState } from "react";
 import SymptomService from "../Services/SymptomService";
 import type { Symptom } from "../Types/Symptom";
 
+// Main component for tracking symptoms
 export default function Symptoms() {
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
+   // State to manage the form inputs
   const [form, setForm] = useState({
     SymptomDate: "",
     Itch: "",
@@ -13,10 +16,12 @@ export default function Symptoms() {
     Notes: "",
   });
 
+  // Fetch symptoms when the component first loads
   useEffect(() => {
     fetchSymptoms();
   }, []);
 
+   // Function to get symptom data from the server
   async function fetchSymptoms() {
     try {
       const data = await SymptomService.getSymptoms();
@@ -26,6 +31,7 @@ export default function Symptoms() {
     }
   }
 
+  // Function to add a new symptom entry
   async function addSymptom() {
     if (!form.SymptomDate || !form.Itch || !form.Redness) {
       alert("Please fill in all required fields");
@@ -47,6 +53,8 @@ export default function Symptoms() {
       alert("Error adding symptom");
     }
   }
+
+  // Function to delete a symptom entry
   async function deleteSymptom(id: string) {
   const confirmDelete = window.confirm("Are you sure you want to delete this entry?");
   if (!confirmDelete) return;
@@ -60,6 +68,7 @@ export default function Symptoms() {
   }
 }
 
+// JSX to render the UI
   return (
     <div style={styles.container}>
       <h2 style={styles.heading}>🩺 Symptom Tracker</h2>
@@ -157,7 +166,7 @@ export default function Symptoms() {
       .slice()
       .reverse()
       .map((s, index) => {
-        // Dynamic badge colour for redness
+
         let rednessColor = "#ccfbf1";
         let rednessText = "#0f766e";
 
@@ -221,7 +230,7 @@ return (
 );
 }
 
-// 🎨 Styling
+//  Styling
 const styles: { [key: string]: React.CSSProperties } = {
   container: {
     padding: "2rem",

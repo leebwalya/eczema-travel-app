@@ -4,9 +4,10 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
 import Environment from "./Pages/Environment";
 import Symptoms from "./Pages/Symptoms";
-import Navbar from "./Components/Navbar"; // ✅ use your proper Navbar component
+import Navbar from "./Components/Navbar"; 
 import "./App.css";
 
+// Main App component
 function App({ signOut }: any) {
   useEffect(() => {
     const meta = document.querySelector("meta[name=viewport]");
@@ -24,12 +25,13 @@ function App({ signOut }: any) {
     }
   }, []);
 
+   // Render the app's layout and routing
   return (
     <Router>
-      {/* ✅ Use the responsive Navbar */}
+      {/*  Use the responsive Navbar */}
       <Navbar signOut={signOut} />
 
-      {/* ✅ Page routes */}
+      {/*  Page routes */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/environment" element={<Environment />} />

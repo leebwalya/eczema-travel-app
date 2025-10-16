@@ -1,12 +1,20 @@
+// Import React's useState hook to manage component state
 import { useState } from "react";
+// Import the function that fetches live environmental data
 import { searchLiveEnvironmentData } from "../Services/LiveEnvironmentService";
 
+// main component that displays the environment data
 export default function Environment() {
+   // State to store the city name entered by the user
   const [city, setCity] = useState("");
+  // State to store the data returned from the API
   const [data, setData] = useState<any>(null);
+  // State to store any error messages
   const [error, setError] = useState("");
+  // State to show loading status while fetching data
   const [loading, setLoading] = useState(false);
 
+ // Function that runs when the user clicks the "Search" button
   const handleSearch = async () => {
     if (!city.trim()) {
       setError("Please enter a city name.");
@@ -15,9 +23,12 @@ export default function Environment() {
 
     setLoading(true);
     setError("");
+    // Call the API to get environment data
     const result = await searchLiveEnvironmentData(city);
+    // Call the API to get environment data
     setLoading(false);
 
+    // If no data is returned, show an error
     if (!result) {
       setError("No data found or API failed.");
     } else {
@@ -25,6 +36,7 @@ export default function Environment() {
     }
   };
 
+   // JSX that renders the UI
   return (
     <div
   style={{

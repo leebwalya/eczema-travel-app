@@ -3,12 +3,11 @@ import { fetchAuthSession } from "aws-amplify/auth";
 const API_BASE =
   "https://z3qenljbjc.execute-api.eu-north-1.amazonaws.com/default/SymptomLogsFunction";
 
-// 🔒 Helper to get Cognito auth token
+//  Helper to get Cognito auth token
 const getAuthHeaders = async () => {
   try {
     const session = await fetchAuthSession();
-    // Force TypeScript to accept it and log the token
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 const token = (session as any).tokens?.idToken?.jwtToken || (session as any).tokens?.idToken?.toString() || "";
 console.log("Full JWT token:", token.substring(0, 50) + "...");
 console.log("Full JWT token:", token);
@@ -23,7 +22,7 @@ console.log("Full JWT token:", token);
   }
 };
 
-// ✅ Fetch all symptoms (for logged-in user only)
+//  Fetch all symptoms (for logged-in user only)
 const getSymptoms = async () => {
   try {
     const headers = await getAuthHeaders();
@@ -36,7 +35,7 @@ const getSymptoms = async () => {
   }
 };
 
-// ✅ Add a new symptom entry
+// Add a new symptom entry
 const addSymptom = async (symptom: any) => {
   try {
     const headers = await getAuthHeaders();
@@ -52,7 +51,7 @@ const addSymptom = async (symptom: any) => {
   }
 };
 
-// ✅ Delete a symptom by ID
+//  Delete a symptom by ID
 const deleteSymptom = async (id: string) => {
   try {
     const headers = await getAuthHeaders();

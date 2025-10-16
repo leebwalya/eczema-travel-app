@@ -156,6 +156,6 @@ body {
 /* Add extra space under the input ONLY on mobile */
 @media (max-width: 900px) {
   .search-button {
-    margin-top: 20px !important; /* adjust to taste: 16–32px */
+    margin-top: 20px !important; 
   }
 }
